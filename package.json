@@ -1,0 +1,29 @@
+{
+  "name": "voxel-forest-village",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:e2e": "node tests/e2e.mjs",
+    "bench": "node scripts/bench.mjs",
+    "shots": "node scripts/capture-shots.mjs",
+    "agent": "node scripts/openrouter-agent.mjs",
+    "agent:review": "node scripts/openrouter-agent.mjs --review-only",
+    "agent:models": "node scripts/openrouter-agent.mjs --list-models",
+    "agents:playtest": "node scripts/openrouter-playtesters.mjs",
+    "agents:analyze": "node scripts/openrouter-playtesters.mjs --analyze-only",
+    "agents:sim": "node scripts/openrouter-playtesters.mjs --simulate-only"
+  },
+  "dependencies": {
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.172.0",
+    "playwright": "^1.66.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

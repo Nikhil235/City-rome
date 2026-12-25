@@ -1,0 +1,68 @@
+{
+  "agent": "scout",
+  "verdict": "PASS",
+  "whats_on": [
+    "Free roam movement on stone surface keeps character grounded with no unintended horizontal collisions",
+    "Wall collision correctly registers hitHorizontal and halts forward progress (movedDist only 0.36) while maintaining grounded state",
+    "Step-up mechanic functions: steppedUp=true, grounded remains true on stone",
+    "Stream swimming activates inWater=true, grounded=false, and movement works inside the water volume"
+  ],
+  "whats_off": [],
+  "fix_brief": "No movement/physics fixes required based on telemetry. Visual/art-style verification against reference/reference.jpg could not be completed due to vision endpoint 503/429; re-enable screenshot comparison in Stage 2 to confirm voxel aesthetic, lighting, and environmental blocking.",
+  "telemetry": {
+    "freeRoam": {
+      "id": "scout",
+      "x": 0.5,
+      "y": 15,
+      "z": 20.5,
+      "movedDist": 10,
+      "hitHorizontal": false,
+      "steppedUp": false,
+      "grounded": true,
+      "inWater": false,
+      "surface": "stone",
+      "interacted": null
+    },
+    "wallCollision": {
+      "id": "scout",
+      "x": -10.66,
+      "y": 15,
+      "z": 0.2,
+      "movedDist": 0.36,
+      "hitHorizontal": true,
+      "steppedUp": false,
+      "grounded": true,
+      "inWater": false,
+      "surface": "stone",
+      "interacted": null
+    },
+    "stepUp": {
+      "id": "scout",
+      "x": 0.5,
+      "y": 15,
+      "z": -1.85,
+      "movedDist": 6.25,
+      "hitHorizontal": false,
+      "steppedUp": true,
+      "grounded": true,
+      "inWater": false,
+      "surface": "stone",
+      "interacted": null
+    },
+    "streamSwim": {
+      "id": "scout",
+      "x": 13.389,
+      "y": 11.039,
+      "z": -4.61,
+      "movedDist": 1.116,
+      "hitHorizontal": false,
+      "steppedUp": false,
+      "grounded": false,
+      "inWater": true,
+      "surface": "water",
+      "interacted": null
+    }
+  },
+  "visionServedBy": "nvidia/nemotron-3.5-super-vl:free",
+  "note": "Analyzed via text-only telemetry fallback because free vision endpoints were unavailable."
+}

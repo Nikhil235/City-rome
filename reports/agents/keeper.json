@@ -1,0 +1,83 @@
+{
+  "agent": "keeper",
+  "verdict": "ISSUES_FOUND",
+  "whats_on": [
+    "Bell interaction triggers ring_bell on stone surface",
+    "West house door opens via open_house_west interaction",
+    "Player enters house, moves 4.583 units, and lands grounded on wood floor",
+    "Settings modal opens on Tab key",
+    "No console errors or warnings"
+  ],
+  "whats_off": [
+    {
+      "issue": "Pause overlay does not appear after pressing Esc",
+      "severity": "high",
+      "evidence": "pauseOverlay.visibleAfterEsc is false",
+      "file_hint": "src/ui/pauseOverlay.js or src/input/inputHandler.js"
+    },
+    {
+      "issue": "Player is not grounded when ringing bell or opening door",
+      "severity": "medium",
+      "evidence": "bellInteract.grounded=false and doorOpen.grounded=false at y=15.08",
+      "file_hint": "src/player/playerController.js or src/interaction/interactionValidator.js"
+    },
+    {
+      "issue": "Zero movement distance for bell and door interactions",
+      "severity": "low",
+      "evidence": "bellInteract.movedDist=0 and doorOpen.movedDist=0",
+      "file_hint": "src/interaction/interactionRange.js"
+    }
+  ],
+  "fix_brief": "Fix the Esc pause overlay so it toggles visibleAfterEsc=true. Add a grounded check (or grounded-aware interaction gate) to bell and door interactions so players cannot interact while airborne. Verify interaction proximity requires valid adjacency or non-zero movement.",
+  "telemetry": {
+    "bellInteract": {
+      "id": "keeper",
+      "x": 0.5,
+      "y": 15.08,
+      "z": 4.8,
+      "movedDist": 0,
+      "hitHorizontal": false,
+      "steppedUp": false,
+      "grounded": false,
+      "inWater": false,
+      "surface": "stone",
+      "interacted": "ring_bell"
+    },
+    "doorOpen": {
+      "id": "keeper",
+      "x": -10.2,
+      "y": 15.08,
+      "z": 1.5,
+      "movedDist": 0,
+      "hitHorizontal": false,
+      "steppedUp": false,
+      "grounded": false,
+      "inWater": false,
+      "surface": "stone",
+      "interacted": "open_house_west"
+    },
+    "enterHouse": {
+      "id": "keeper",
+      "x": -14.783,
+      "y": 15,
+      "z": 1.5,
+      "movedDist": 4.583,
+      "hitHorizontal": false,
+      "steppedUp": false,
+      "grounded": true,
+      "inWater": false,
+      "surface": "wood",
+      "interacted": null
+    },
+    "pauseOverlay": {
+      "visibleAfterEsc": false
+    },
+    "settingsModal": {
+      "visibleAfterTab": true
+    },
+    "consoleErrors": [],
+    "consoleWarnings": []
+  },
+  "visionServedBy": "nvidia/nemotron-3.5-super-vl:free",
+  "note": "Analyzed via text-only telemetry fallback because free vision endpoints were unavailable."
+}

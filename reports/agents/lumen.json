@@ -1,0 +1,30 @@
+{
+  "agent": "lumen",
+  "verdict": "ERROR",
+  "whats_on": [],
+  "whats_off": [
+    {
+      "issue": "OpenRouter analysis failed",
+      "severity": "high",
+      "evidence": "OpenRouter API error 429: {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits",
+      "file_hint": ".env"
+    }
+  ],
+  "telemetry": {
+    "dayStats": {
+      "drawCalls": 272,
+      "triangles": 68555,
+      "chunksLoaded": 89
+    },
+    "nightStats": {
+      "drawCalls": 268,
+      "triangles": 68573,
+      "chunksLoaded": 89
+    }
+  },
+  "shots": [
+    "shots\\agents\\lumen-day.jpg",
+    "shots\\agents\\lumen-houses.jpg",
+    "shots\\agents\\lumen-night.jpg"
+  ]
+}
